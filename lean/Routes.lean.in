@@ -1,0 +1,90 @@
+import Fields
+import Graph
+import Round
+import Helpers
+import Lean
+/-! Supplementary dependency diagnostic. Traverse references in declaration
+bodies inside the EntGraph namespace, including opaque theorem proofs.
+Type signatures alone are not traversed as separate dependencies. -/
+open Lean
+namespace Routes
+
+def localName (n : Name) : Bool :=
+  (`EntGraph).isPrefixOf n ||
+    (n.toString.startsWith "_private." && n.toString.contains "EntGraph.")
+
+partial def routes (env : Environment) (root : Name) :
+    Std.HashMap Name (List Name) := Id.run do
+  let mut table := (∅ : Std.HashMap Name (List Name)).insert root [root]
+  let mut queue := #[root]
+  let mut i := 0
+  while h : i < queue.size do
+    let cur := queue[i]
+    i := i + 1
+    let some info := env.find? cur | continue
+    let some e := info.value? true | continue
+    for child in e.getUsedConstants do
+      if localName child && !table.contains child then
+        table := table.insert child (child :: table.getD cur [])
+        queue := queue.push child
+  return table
+
+def tests : List (Name × List Name × List Name) :=
+  [(`EntGraph.Wire.sound,
+    [`EntGraph.Piece.token_sound, `EntGraph.Piece.Sound.half, `EntGraph.twice, `EntGraph.width, `EntGraph.valid_ask],
+    [`EntGraph.Wire.size]),
+   (`EntGraph.Program.control,
+    [`EntGraph.circulate, `EntGraph.pass, `EntGraph.Rank.Gets.trans, `EntGraph.aux_pack, `EntGraph.Branch.Good.sound],
+    [`EntGraph.strict_slope]),
+   (`EntGraph.Program.converse,
+    [`EntGraph.Program.on_ray, `EntGraph.Program.control, `EntGraph.Program.joint_cap, `EntGraph.Branch.Good.endpoint, `EntGraph.strict_slope, `EntGraph.Rows.floor, `EntGraph.Rows.ray, `EntGraph.Wire.sound],
+    [`EntGraph.Supply.install]),
+   (`EntGraph.Program.size_graph,
+    [`EntGraph.Program.size, `EntGraph.Program.before, `EntGraph.path_size, `EntGraph.Wire.size, `EntGraph.Piece.Fits.half, `EntGraph.Lift.Clean.size, `EntGraph.Lift.count],
+    [`EntGraph.Program.converse]),
+   (`EntGraph.Supply.install,
+    [`EntGraph.Rank.supply, `EntGraph.Rank.principal_many, `EntGraph.Rank.principal, `EntGraph.Rank.sub_extend, `EntGraph.Rank.mixed, `EntGraph.Rank.both],
+    [`EntGraph.Program.control]),
+   (`EntGraph.Branch.Good.string,
+    [`EntGraph.Branch.Good.plan, `EntGraph.amounts, `EntGraph.achieve, `EntGraph.Achieve.step, `EntGraph.clip_prefix, `EntGraph.rounding],
+    [`EntGraph.Wire.sound]),
+   (`EntGraph.Lift.repair,
+    [`EntGraph.share_price, `EntGraph.share_total, `EntGraph.bundle_sum, `EntGraph.Envelope.total, `EntGraph.Envelope.recovers, `EntGraph.Envelope.sub, `EntGraph.Envelope.best],
+    [`EntGraph.Lift.Clean.forward]),
+   (`EntGraph.Lift.Clean.forward,
+    [`EntGraph.Lift.Clean.shares, `EntGraph.Lift.Clean.mains, `EntGraph.Lift.Clean.on_share, `EntGraph.Lift.away],
+    [`EntGraph.Envelope.total]),
+   (`EntGraph.Lift.Clean.rank,
+    [`EntGraph.Lift.Clean.bounds, `EntGraph.Lift.Clean.zero, `EntGraph.Lift.sub, `EntGraph.Lift.discount],
+    [`EntGraph.Lift.repair]),
+   (`EntGraph.Lift.exact_shift,
+    [`EntGraph.Lift.repair, `EntGraph.Lift.Clean.forward, `EntGraph.Lift.Clean.total],
+    [`EntGraph.Program.lower]),
+   (`EntGraph.Program.lower,
+    [`EntGraph.Lift.repair, `EntGraph.Program.converse, `EntGraph.twice, `EntGraph.circulate, `EntGraph.strict_slope, `EntGraph.Envelope.recovers],
+    [`EntGraph.Program.upper]),
+   (`EntGraph.Program.upper,
+    [`EntGraph.Lift.Clean.forward, `EntGraph.Lift.Clean.total],
+    [`EntGraph.Lift.repair]),
+   (`EntGraph.dense_section,
+    [`EntGraph.norm],
+    [`EntGraph.mark_cont]),
+   (`EntGraph.varying,
+    [`EntGraph.dense_section, `EntGraph.threshold_closed, `EntGraph.mark_cont],
+    [`EntGraph.Program.converse])]
+
+set_option maxHeartbeats 2000000 in
+run_cmd do
+  let env ← getEnv
+  for (root,yes,no) in tests do
+    unless env.contains root do throwError "Unknown root {root}"
+    let t := routes env root
+    logInfo m!"{root} reaches {t.size} project constants including itself"
+    for n in yes ++ no do
+      unless env.contains n do throwError "Unknown declaration {n}"
+      unless t.contains n == yes.contains n do throwError "Dependency mismatch {root} -> {n}"
+      match t[n]? with
+      | some path => logInfo m!"    {String.intercalate " -> " (path.reverse.map fun x => x.toString)}"
+      | none => logInfo m!"    NO ROUTE to {n}"
+  logInfo "Proof dependency routes passed."
+end Routes

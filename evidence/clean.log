@@ -1,0 +1,300 @@
+SLURM 9551340 58 x1000c3s7b1n1 Mon Dec 21 12:42:59 UTC 2026
+Digest inventory matches evidence/sources.sha256 46
+Sites 2 branches 4 m 155 s 307 affine at 1/2 = 2397/8
+Sites 1 branches 1 m 4 s 4 affine at 0 = 6
+Sites 1 branches 2 m 6 s 8 affine at 0 = 10
+Sites 1 branches 1 m 13 s 18 affine at -1 = 22
+Sites 4 branches 1 m 640 s 1227 affine at 0 = 37365/32
+Zhang-Yeung example. 15 basis coefficients, 256 ordered pairs, gap 1/128.
+All 625 two-row templates passed.
+groupcast bit assignments 165 request validations 74702 XOR graph rank checks 12
+input bits 8 coordinates 632 requests 1418 unicast vertices 2050
+input bits 16 coordinates 1880 requests 4466 unicast vertices 6346
+input bits 32 coordinates 6296 requests 15554 unicast vertices 21850
+input bits 64 coordinates 22808 requests 57698 unicast vertices 80506
+Rejected 9 input errors and 7 corruptions of parameters, trace or graph.
+Exact diagnostics passed.
+BEGIN LEAN
+Pinned mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Pinned plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+Pinned LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Pinned importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+Pinned proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+Pinned aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Pinned Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+Pinned batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Pinned Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Verified nine dependency HEADs.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Rank.lean
+'EntGraph.Rank.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.Gets.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.Gets.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.Gets.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Request.lean
+'EntGraph.valid_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.valid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.capacity_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Piece.lean
+'EntGraph.Piece.Sound.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Piece.token_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Piece.free_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Halve.lean
+'EntGraph.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Piece.Sound.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Binary.lean
+'EntGraph.Wire.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Budget.lean
+'EntGraph.Piece.Fits.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Piece.Fits.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Length.lean
+'EntGraph.Wire.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Term.lean
+'EntGraph.Term.Good.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Term.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rows.lean
+'EntGraph.Rows.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rows.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rows.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rows.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branch.lean
+'EntGraph.strict_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Branch.Good.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Branch.Good.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cycle.lean
+'EntGraph.valid_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.aux_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.circulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Program.lean
+'EntGraph.Program.joint_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.row_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Converse.lean
+'EntGraph.section_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cost.lean
+'EntGraph.Term.Good.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rows.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rows.cost_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Branch.Good.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Size.lean
+'EntGraph.path_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Principal.lean
+'EntGraph.Rank.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension.lean
+'EntGraph.Rank.sub_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Supply.lean
+'EntGraph.Rank.principal_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Rank.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Helpers.lean
+'EntGraph.Supply.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Allocation.lean
+'EntGraph.Achieve.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Amounts.lean
+'EntGraph.amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Branch.Good.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Round.lean
+'EntGraph.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.fits_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.clip_prefix' depends on axioms: [propext, Quot.sound]
+'EntGraph.Branch.Good.string' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Share.lean
+'EntGraph.share_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.bundle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.share_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Envelope.lean
+'EntGraph.Envelope.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Envelope.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Envelope.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Repair.lean
+'EntGraph.Envelope.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Envelope.fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Envelope.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Envelope.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lift.lean
+'EntGraph.Lift.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bundles.lean
+'EntGraph.Lift.Clean.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BundleSub.lean
+'EntGraph.Lift.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BundleInsert.lean
+'EntGraph.Lift.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.on_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BundleRank.lean
+'EntGraph.Lift.Clean.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftExact.lean
+'EntGraph.Lift.Clean.mains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.Clean.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Lift.exact_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Graph.lean
+'EntGraph.Lift.Clean.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.size_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.Program.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Closure.lean
+'EntGraph.dense_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.mark_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntGraph.threshold_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fields.lean
+'EntGraph.varying' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN ROUTES
+EntGraph.Wire.sound reaches 76 project constants including itself
+    EntGraph.Wire.sound -> EntGraph.Piece.token_sound
+    EntGraph.Wire.sound -> EntGraph.Piece.Sound.half
+    EntGraph.Wire.sound -> EntGraph.Piece.Sound.half -> EntGraph.twice
+    EntGraph.Wire.sound -> EntGraph.Piece.token_sound -> EntGraph.width
+    EntGraph.Wire.sound -> EntGraph.Piece.Sound.half -> EntGraph.valid_capacity -> EntGraph.valid_capacity._simp_1_3 -> EntGraph.valid_ask
+    NO ROUTE to EntGraph.Wire.size
+EntGraph.Program.control reaches 143 project constants including itself
+    EntGraph.Program.control -> EntGraph.circulate
+    EntGraph.Program.control -> EntGraph.circulate -> EntGraph.pass
+    EntGraph.Program.control -> EntGraph.Rank.Gets.trans
+    EntGraph.Program.control -> EntGraph.aux_pack
+    EntGraph.Program.control -> EntGraph.Branch.Good.sound
+    NO ROUTE to EntGraph.strict_slope
+EntGraph.Program.converse reaches 161 project constants including itself
+    EntGraph.Program.converse -> EntGraph.Program.on_ray
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Program.control
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Program.joint_cap
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Branch.Good.endpoint
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Branch.Good.endpoint -> EntGraph.strict_slope
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Branch.Good.endpoint -> EntGraph.Rows.floor
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Branch.Good.endpoint -> EntGraph.Rows.ray
+    EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Program.control -> EntGraph.Branch.Good.sound -> EntGraph.Rows.sound -> EntGraph.Term.Good.sound -> EntGraph.Wire.sound
+    NO ROUTE to EntGraph.Supply.install
+EntGraph.Program.size_graph reaches 131 project constants including itself
+    EntGraph.Program.size_graph -> EntGraph.Program.size
+    EntGraph.Program.size_graph -> EntGraph.Program.size -> EntGraph.Program.before
+    EntGraph.Program.size_graph -> EntGraph.Program.size -> EntGraph.Program.before -> EntGraph.path_size
+    EntGraph.Program.size_graph -> EntGraph.Program.size -> EntGraph.Branch.Good.cost -> EntGraph.Rows.cost -> EntGraph.Term.Good.cost -> EntGraph.Wire.size
+    EntGraph.Program.size_graph -> EntGraph.Program.size -> EntGraph.Branch.Good.cost -> EntGraph.Rows.cost -> EntGraph.Term.Good.cost -> EntGraph.Wire.size -> EntGraph.Piece.Fits.half
+    EntGraph.Program.size_graph -> EntGraph.Lift.Clean.size
+    EntGraph.Program.size_graph -> EntGraph.Lift.Clean.size -> EntGraph.Lift.Clean.card -> EntGraph.Lift.count
+    NO ROUTE to EntGraph.Program.converse
+EntGraph.Supply.install reaches 53 project constants including itself
+    EntGraph.Supply.install -> EntGraph.Rank.supply
+    EntGraph.Supply.install -> EntGraph.Rank.supply -> EntGraph.Rank.principal_many
+    EntGraph.Supply.install -> EntGraph.Rank.supply -> EntGraph.Rank.principal_many -> EntGraph.Rank.principal
+    EntGraph.Supply.install -> EntGraph.Rank.supply -> EntGraph.Rank.principal_many -> EntGraph.Rank.principal -> EntGraph.Rank.sub_extend
+    EntGraph.Supply.install -> EntGraph.Rank.supply -> EntGraph.Rank.principal_many -> EntGraph.Rank.principal -> EntGraph.Rank.sub_extend -> EntGraph.Rank.mixed
+    EntGraph.Supply.install -> EntGraph.Rank.supply -> EntGraph.Rank.principal_many -> EntGraph.Rank.principal -> EntGraph.Rank.sub_extend -> EntGraph.Rank.both
+    NO ROUTE to EntGraph.Program.control
+EntGraph.Branch.Good.string reaches 57 project constants including itself
+    EntGraph.Branch.Good.string -> EntGraph.Branch.Good.plan
+    EntGraph.Branch.Good.string -> EntGraph.Branch.Good.plan -> EntGraph.amounts
+    EntGraph.Branch.Good.string -> EntGraph.Branch.Good.plan -> EntGraph.amounts -> EntGraph.achieve
+    EntGraph.Branch.Good.string -> EntGraph.Branch.Good.plan -> EntGraph.amounts -> EntGraph.achieve -> EntGraph.Achieve.step
+    EntGraph.Branch.Good.string -> EntGraph.clip_prefix
+    EntGraph.Branch.Good.string -> EntGraph.rounding
+    NO ROUTE to EntGraph.Wire.sound
+EntGraph.Lift.repair reaches 64 project constants including itself
+    EntGraph.Lift.repair -> EntGraph.Lift.defect -> EntGraph.share_price
+    EntGraph.Lift.repair -> EntGraph.share_total
+    EntGraph.Lift.repair -> EntGraph.share_total -> EntGraph.bundle_sum
+    EntGraph.Lift.repair -> EntGraph.Envelope.total
+    EntGraph.Lift.repair -> EntGraph.Envelope.recovers
+    EntGraph.Lift.repair -> EntGraph.Envelope.fix -> EntGraph.Envelope.fix._proof_3 -> EntGraph.Envelope.sub
+    EntGraph.Lift.repair -> EntGraph.Envelope.total -> EntGraph.Envelope.pick -> EntGraph.Envelope.best
+    NO ROUTE to EntGraph.Lift.Clean.forward
+EntGraph.Lift.Clean.forward reaches 68 project constants including itself
+    EntGraph.Lift.Clean.forward -> EntGraph.Lift.Clean.shares
+    EntGraph.Lift.Clean.forward -> EntGraph.Lift.Clean.mains
+    EntGraph.Lift.Clean.forward -> EntGraph.Lift.Clean.shares -> EntGraph.Lift.Clean.on_share
+    EntGraph.Lift.Clean.forward -> EntGraph.Lift.Clean.mains -> EntGraph.Lift.away
+    NO ROUTE to EntGraph.Envelope.total
+EntGraph.Lift.Clean.rank reaches 53 project constants including itself
+    EntGraph.Lift.Clean.rank -> EntGraph.Lift.Clean.monotone -> EntGraph.Lift.Clean.bounds
+    EntGraph.Lift.Clean.rank -> EntGraph.Lift.Clean.zero
+    EntGraph.Lift.Clean.rank -> EntGraph.Lift.sub
+    EntGraph.Lift.Clean.rank -> EntGraph.Lift.sub -> EntGraph.Lift.discount
+    NO ROUTE to EntGraph.Lift.repair
+EntGraph.Lift.exact_shift reaches 103 project constants including itself
+    EntGraph.Lift.exact_shift -> EntGraph.Lift.repair
+    EntGraph.Lift.exact_shift -> EntGraph.Lift.Clean.forward
+    EntGraph.Lift.exact_shift -> EntGraph.Lift.Clean.total
+    NO ROUTE to EntGraph.Program.lower
+EntGraph.Program.lower reaches 209 project constants including itself
+    EntGraph.Program.lower -> EntGraph.Lift.repair
+    EntGraph.Program.lower -> EntGraph.Program.converse
+    EntGraph.Program.lower -> EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Program.control -> EntGraph.Branch.Good.sound -> EntGraph.Rows.sound -> EntGraph.Term.Good.sound -> EntGraph.Wire.sound -> EntGraph.Piece.Sound.half -> EntGraph.twice
+    EntGraph.Program.lower -> EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Program.control -> EntGraph.circulate
+    EntGraph.Program.lower -> EntGraph.Program.converse -> EntGraph.Program.on_ray -> EntGraph.Branch.Good.endpoint -> EntGraph.strict_slope
+    EntGraph.Program.lower -> EntGraph.Lift.repair -> EntGraph.Envelope.recovers
+    NO ROUTE to EntGraph.Program.upper
+EntGraph.Program.upper reaches 143 project constants including itself
+    EntGraph.Program.upper -> EntGraph.Lift.Clean.forward
+    EntGraph.Program.upper -> EntGraph.Lift.Clean.total
+    NO ROUTE to EntGraph.Lift.repair
+EntGraph.dense_section reaches 3 project constants including itself
+    EntGraph.dense_section -> EntGraph.norm
+    NO ROUTE to EntGraph.mark_cont
+EntGraph.varying reaches 16 project constants including itself
+    EntGraph.varying -> EntGraph.dense_section
+    EntGraph.varying -> EntGraph.threshold_closed
+    EntGraph.varying -> EntGraph.threshold_closed -> EntGraph.mark_cont
+    NO ROUTE to EntGraph.Program.converse
+Proof dependency routes passed.
+END ROUTES
+BEGIN KERNEL REPLAY
+replaying Rank
+replaying Request
+replaying Piece
+replaying Halve
+replaying Binary
+replaying Budget
+replaying Length
+replaying Term
+replaying Rows
+replaying Branch
+replaying Cycle
+replaying Program
+replaying Converse
+replaying Cost
+replaying Size
+replaying Principal
+replaying Extension
+replaying Supply
+replaying Helpers
+replaying Allocation
+replaying Amounts
+replaying Round
+replaying Share
+replaying Envelope
+replaying Repair
+replaying Lift
+replaying Bundles
+replaying BundleSub
+replaying BundleInsert
+replaying BundleRank
+replaying LiftExact
+replaying Graph
+replaying Closure
+replaying Fields
+END KERNEL REPLAY
+PASS 34 modules and 97 named standard-only reports.
+END LEAN
+PASS 34 modules and 97 named standard-only reports.
+Checked 14 route summaries and 34 kernel replay lines.
+Rejected forbidden dependency, renamed, missing and duplicated reports.
+Digest inventory matches evidence/sources.sha256 46
+Fresh Lean and exact checks passed.
