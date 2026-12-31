@@ -2,6 +2,8 @@ import Fields
 import Graph
 import Round
 import Helpers
+import Statements
+import Examples
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the EntGraph namespace, including opaque theorem proofs.
@@ -71,7 +73,31 @@ def tests : List (Name × List Name × List Name) :=
     [`EntGraph.mark_cont]),
    (`EntGraph.varying,
     [`EntGraph.dense_section, `EntGraph.threshold_closed, `EntGraph.mark_cont],
-    [`EntGraph.Program.converse])]
+    [`EntGraph.Program.converse]),
+   (`EntGraph.theorem_one,
+    [`EntGraph.main, `EntGraph.Compile.size_small, `EntGraph.Compile.constants_small, `EntGraph.Compile.value_eq, `EntGraph.best_max, `EntGraph.code_dual, `EntGraph.linear_dual, `EntGraph.field_dual, `EntGraph.rank_dual, `EntGraph.Compile.program_good, `EntGraph.Compile.graph_clean, `EntGraph.Compile.layout, `EntGraph.Compile.code_bound, `EntGraph.Compile.code_dense, `EntGraph.Compile.space_bound, `EntGraph.Compile.space_dense, `EntGraph.Compile.rank_bound, `EntGraph.Compile.rank_dense, `EntGraph.Program.converse, `EntGraph.Program.size_graph],
+    [`EntGraph.varying, `EntGraph.share_replacement]),
+   (`EntGraph.Compile.code_dense,
+    [`EntGraph.table_atom, `EntGraph.height_limit, `EntGraph.recode, `EntGraph.Compile.code_real, `EntGraph.dense_section],
+    [`EntGraph.Compile.space_real]),
+   (`EntGraph.Compile.space_dense,
+    [`EntGraph.linear_code, `EntGraph.power_dim, `EntGraph.Compile.space_real, `EntGraph.dense_section],
+    [`EntGraph.Compile.code_real]),
+   (`EntGraph.Compile.rank_dense,
+    [`EntGraph.Compile.rank_real, `EntGraph.Supply.install],
+    [`EntGraph.Compile.code_real]),
+   (`EntGraph.share_replacement,
+    [`EntGraph.Lift.Clean.names, `EntGraph.Lift.Clean.setValue, `EntGraph.Lift.Clean.spaceValue, `EntGraph.Lift.Clean.fieldValue, `EntGraph.Lift.Clean.rankValue, `EntGraph.Lift.repair, `EntGraph.Lift.Clean.forward, `EntGraph.code_dual, `EntGraph.linear_dual, `EntGraph.field_dual, `EntGraph.rank_dual],
+    [`EntGraph.Program.converse]),
+   (`EntGraph.code_dual,
+    [`EntGraph.cover],
+    [`EntGraph.Lift.repair]),
+   (`EntGraph.four_branches,
+    [`EntGraph.main, `EntGraph.Compile.nodes_card, `EntGraph.Compile.jobs_card, `EntGraph.free_entropic, `EntGraph.free_linear, `EntGraph.free_fields, `EntGraph.free_poly],
+    [`EntGraph.zhang_yeung]),
+   (`EntGraph.shannon_gap,
+    [`EntGraph.main, `EntGraph.Compile.nodes_card, `EntGraph.Compile.jobs_card, `EntGraph.zhang_yeung, `EntGraph.twin_all, `EntGraph.psi_poly, `EntGraph.tight_poly, `EntGraph.linear_entropic, `EntGraph.fields_entropic],
+    [`EntGraph.Compile.size_small])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do

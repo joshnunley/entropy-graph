@@ -1,6 +1,6 @@
 # Polynomial-size index graphs for entropy objectives
 
-Companion to Joshua Nunley's paper of the same title, version 1.0.0.
+Companion to Joshua Nunley's paper of the same title. Version 1.0.0 accompanies the first version of the paper. The main branch adds complete Lean proofs of the numbered results.
 
 Take finitely many rational linear forms on joint entropies. Normalize the total entropy to one and maximize the smallest form. The [generator](entropy_index.py) builds a directed loopless single-unicast index graph with broadcast rate
 
@@ -38,6 +38,10 @@ python3 -B verify.py
 
 This verifies source digests, runs exact checks, obtains pinned dependencies if absent, compiles the Lean sources, inspects key proof dependencies and replays the modules through the kernel checker. See [setup and evidence](VERIFY.md) for requirements, an offline option and shorter audit modes.
 
-The [proof map](PROOFS.md) distinguishes what Lean establishes from the remaining written constructions and limits. In particular, the polymatroid share replacement is proved in both directions. The operational passage through type classes and storage subspaces is written. The Python tests check specified instances and the exact example certificate. Lean does not verify the Python implementation.
+## What is proved in Lean
+
+[Theorem 1](lean/InputSize.lean) is proved for all four families with an explicit cubic bound on the graph size, [Lemma 3](lean/Statements.lean) for all four kinds of codes, and both [examples of Section 5](lean/Examples.lean) with their exact numbers of vertices and rates. This includes the Zhang–Yeung inequality and the gap of exactly 1/128. The proofs use only Lean's three standard axioms and take no unproved hypotheses. The running time of the construction remains a written argument, and Lean does not verify the Python program. The [statement map](PROOFS.md) lists every result with its Lean name and scope.
+
+OpenAI Codex developed the mathematics, the generator and the manuscript under the author's direction. Claude (Anthropic) formalized Theorem 1, Lemma 3 for codes and the examples of Section 5 in Lean (42 of 76 modules), working from written proofs by OpenAI Codex, which also wrote the remaining modules. The Zhang–Yeung inequality, which the paper cites, is proved there by the known copy argument.
 
 The closest construction is [anadim, §6.7 at revision afdd40a](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L3267-L3379). It already shares costs by parity and treats the field models simultaneously. The binary coefficient construction here gives polynomial size with an exact four-family identity on the unit-total section.
