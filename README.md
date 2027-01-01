@@ -1,6 +1,6 @@
 # Polynomial-size index graphs for entropy objectives
 
-Companion to Joshua Nunley's paper of the same title. Version 1.0.0 accompanies the first version of the paper. The main branch adds complete Lean proofs of the numbered results.
+Companion to Joshua Nunley's paper of the same title. The second version of the preprint ([Hexagon 2612.05511](https://hexagonmath.org/2612.05511)) cites tag v2.0.0, which contains complete Lean proofs of the numbered results. The first version cites v1.0.0, which left several steps to the written text.
 
 Take finitely many rational linear forms on joint entropies. Normalize the total entropy to one and maximize the smallest form. The [generator](entropy_index.py) builds a directed loopless single-unicast index graph with broadcast rate
 
